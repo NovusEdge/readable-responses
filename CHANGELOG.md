@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0] - 2026-12-07
+
+### Changed
+
+- The injected guidance asks for substance first and an ending on the last point, with no pivot phrases or recaps, one use per metaphor, and examples only the subject fits.
+- de-slopify lists the passage-level patterns from Tahi Gichigi's "12 red flags of AI writing", with its threshold: one or two prove nothing, five or more together usually mean generated text passed on unread.
+
 ## [0.5.0] - 2026-10-12
 
 ### Added

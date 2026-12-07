@@ -1,7 +1,7 @@
 {
   "name": "readable-responses",
   "displayName": "Readable Responses",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Contextual readability guidance for Claude Code, Codex CLI and Hermes Agent, with the de-slopify skill for editing prose while preserving meaning and author voice.",
   "author": {
     "name": "NovusEdge"
