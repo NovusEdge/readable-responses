@@ -63,6 +63,24 @@ lengths. Do not manufacture a human voice with new slang, clipped fragments,
 deliberate mistakes, or a stock cynical persona. Never invent first-person
 experiences, motives, feelings, or opinions on the author's behalf.
 
+Look for these passage-level patterns too (from Tahi Gichigi's "12 red flags of
+AI writing"). One or two prove nothing; five or more together usually mean the
+text was generated and passed on unread.
+
+- A corrective antithesis against a view the reader never held ("This isn't
+  because they don't trust it. It's because they can't predict it.").
+- A pivot phrase before a point ("Here's the catch:"). Join the clauses.
+- A soft hedge in place of a claim ("It's worth noting that", "Something we've
+  observed"). State the claim and its evidence.
+- A run of short sentences of equal weight, or paragraphs all the same length.
+  Let length follow the idea.
+- A throat-clearing opener ("In this post we'll explore") or a recap ending
+  ("In summary", "Moving forward"). Start with the first fact; end on the last.
+- A metaphor repeated word for word. Use it once, then the plain term.
+- An explanation of a process the reader already knows. Keep the point.
+- An example that would fit any company or product. Ask for or flag the
+  specific detail; do not invent one.
+
 For example, "The honest version is better anyway: on the matched pairs, the
 model scored 0.751" can become "On the matched pairs, the model scored 0.751."
 Keep any substantive correction in the surrounding passage. Conversely,
