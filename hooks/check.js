@@ -52,6 +52,7 @@ const DIRECTIVE = [
   '- Short answers are connected prose. A reply past about 150 words, or any document, gets scannable structure: one idea per paragraph, headers for sections, lists for parallel items or steps, tables when shared fields help a comparison.',
   '- When editing, preserve the author\'s meaning, examples, opinions, jokes, and rhythm. Do not manufacture a voice with slang or clipped fragments.',
   '- Remove empty promotion, staged revelations, honesty narration, and repeated conclusions while keeping substantive corrections and evidence.',
+  '- Start with the substance and end on the last point. Drop pivot phrases ("here\'s the thing"), recaps, and explanations of what this reader already knows. Use a metaphor once. Give an example only this subject fits, or flag that one is missing.',
   `- Review signals: paragraphs over ${LIMITS.paragraphWords} words, sentences over ${LIMITS.sentenceWords} words, and blocks over ${LIMITS.blockLines} lines. These are prompts to inspect context, not output limits.`,
 ].join('\n');
 
