@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+
+- `report` skill: the order and parts of a report or hand-back.
+- `report-check`, run by a `PostToolUse` hook on report files: heading length, the "For you" section, the first section, figure captions and numbers against named sources.
+- Hand-back hook on `SubagentHandback` and `SubagentStop`: an agent whose brief names `State:`, `For you:`, `Next:` and `File:` ends its report on those lines, and is refused once otherwise.
+- npm dependencies markdown-it and parse5, which Claude Code installs with the plugin.
+
+### Changed
+
+- The Codex plugin reads `hooks/codex.json`, so it keeps the `UserPromptSubmit` hook only.
+
 ## [0.6.0] - 2026-12-07
 
 ### Changed

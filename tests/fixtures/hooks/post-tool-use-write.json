@@ -1,0 +1,12 @@
+{
+  "session_id": "abc123",
+  "transcript_path": "/home/user/.claude/projects/p/abc123.jsonl",
+  "cwd": "/home/user/project",
+  "permission_mode": "default",
+  "hook_event_name": "PostToolUse",
+  "tool_name": "Write",
+  "tool_input": { "file_path": "", "content": "" },
+  "tool_response": { "filePath": "", "type": "create" },
+  "tool_use_id": "toolu_01ABC123",
+  "duration_ms": 12
+}

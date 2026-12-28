@@ -1,0 +1,11 @@
+{
+  "name": "readable-responses",
+  "private": true,
+  "scripts": {
+    "test": "node tests/run.js && node tests/report.js && python3 .hermes-plugin/test_plugin.py"
+  },
+  "dependencies": {
+    "markdown-it": "^15.2.2",
+    "parse5": "^8.1.1"
+  }
+}

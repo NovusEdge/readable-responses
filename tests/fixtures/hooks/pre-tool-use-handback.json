@@ -1,0 +1,12 @@
+{
+  "session_id": "abc123",
+  "transcript_path": "/home/user/.claude/projects/p/abc123.jsonl",
+  "cwd": "/home/user/project",
+  "permission_mode": "auto",
+  "hook_event_name": "PreToolUse",
+  "agent_id": "def456",
+  "agent_type": "general-purpose",
+  "tool_name": "SubagentHandback",
+  "tool_input": { "message": "" },
+  "tool_use_id": "toolu_01ABC123"
+}
