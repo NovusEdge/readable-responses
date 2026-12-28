@@ -40,7 +40,8 @@ What carries over:
 | Part | Claude Code | Codex plugin |
 |---|---|---|
 | `skills/de-slopify` | yes | yes, same files, no copy |
-| `hooks/hooks.json` | yes | yes, the same file; Codex sets `CLAUDE_PLUGIN_ROOT` for plugin hooks |
+| `hooks/hooks.json` | yes | no; Codex reads `hooks/codex.json`, which holds the `UserPromptSubmit` hook only and uses `CLAUDE_PLUGIN_ROOT` |
+| `skills/report` | yes | yes, without the check or its hooks |
 | `hooks/inject.js` | raw stdout | raw stdout, which Codex adds as developer context |
 | agents, commands | none shipped | none shipped |
 
@@ -105,6 +106,24 @@ When editing, preserve facts, qualifications, examples, opinions, jokes, and rhy
 
 The bundled [de-slopify skill](skills/de-slopify/SKILL.md) adds guidance for technical documentation, blogs, and portfolio pages. Ask for a review to get findings or a rewrite to change the text. It ships under this plugin's release version, with no separate version counter.
 
+## Reports and hand-backs
+
+Claude Code only. The [report skill](skills/report/SKILL.md) gives the order and parts of a report. Two hooks hold agents to it.
+
+**Report check.** A Markdown or HTML file is a report when its first line (in HTML, the first line after the doctype) is `<!-- report: results -->` or `<!-- report: status -->`. No other file is checked. After a Write or Edit of a report, the hook returns each failure to the agent. A report written through a shell command is not checked. By hand:
+
+```bash
+node hooks/report-check.js path/to/report.md
+```
+
+It exits 1 on a failure. The rules are in section 6 of the skill, and the thresholds are constants at the top of `hooks/report-check.js`.
+
+**Hand-back.** An agent is held only when its brief names all four labels, `State:`, `For you:`, `Next:` and `File:`. Its report must then end on those lines, and the file must exist. The hook refuses any other ending once and lets the second attempt through. It reads `SubagentHandback` calls where Claude Code provides that tool, and the last message otherwise. An agent asked for anything else is never refused.
+
+Turning the plugin off turns both hooks off.
+
+The check parses with markdown-it and parse5. Claude Code installs them from `package-lock.json` when it installs or updates the plugin. A plugin loaded from a local folder gets no install, so run `npm ci` in the checkout first.
+
 ## Tuning
 
 `limits.json` ships the defaults. Override them per project or per user:
@@ -159,8 +178,12 @@ The message that carries the prose arrives after the last tool call. `PostToolUs
 ## Tests
 
 ```bash
-node tests/run.js
+npm test
 ```
+
+This runs the three suites: `tests/run.js`, `tests/report.js` and the Hermes one. Run `npm ci` once first.
+
+`tests/report.js` covers the report check and the hand-back hook, on invented before-and-after report pairs.
 
 No network and no agent session. The suite writes synthetic transcript JSONL in both schemas, runs the hook as a subprocess, and asserts its output.
 
