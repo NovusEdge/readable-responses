@@ -1,0 +1,65 @@
+<!-- report: status -->
+<!-- sources: status-source.md -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Catalogue move</title>
+<style>body { margin: 0; }</style>
+</head>
+<body>
+<main class="page">
+<h1>Catalogue move: the town library</h1>
+<p class="meta">Branch <code>move/catalogue</code> at <code>a1b2c3d</code>, pushed. State on 2027-04-19 at 16:45.</p>
+<section>
+<h2>1. State</h2>
+<p>Not ready for the desk. Records and loans are in the new system and match the old one. Two things stop it: search is slow on the desk machine, and no label has been printed.</p>
+<div class="note">
+<p class="note-label">Caution</p>
+<p>The timings come from one desk machine, so they say little about the other two.</p>
+</div>
+<figure>
+<div class="chart"><svg viewBox="0 0 10 10"><text>5000</text></svg></div>
+<figcaption>Fig. 1: search before and after the index.</figcaption>
+</figure>
+</section>
+<section>
+<h2>2. For you</h2>
+<ul>
+<li><b>Opening day.</b> Open on Monday with slow search, or wait a week.</li>
+</ul>
+</section>
+<section>
+<h2>3. Next</h2>
+<ol>
+<li>Print labels for <strong>1,450</strong> books.</li>
+<li>Time search again on the other two desks.</li>
+</ol>
+</section>
+<section>
+<h2>4. The plan</h2>
+<table>
+<thead><tr><th>Step</th><th>State</th></tr></thead>
+<tbody>
+<tr><td>Copy records</td><td>18,452 of 18,452</td></tr>
+<tr><td>Copy loans</td><td>317 open</td></tr>
+<tr><td>Copy members</td><td>2,093</td></tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>5. Search</h2>
+<ul>
+<li>The median search takes <b>840ms</b>, and the worst run took 1900 ms.</li>
+<li>That is 4.2x faster than before the index, which holds 76MB.</li>
+<li>A shelf mark is on 93.64% of records.</li>
+<li>The move has used 135 of 400 hours.</li>
+</ul>
+</section>
+<section>
+<h2>6. Reference</h2>
+<p>The log of 19 April 2027 holds every number here. See ticket #4213.</p>
+</section>
+</main>
+</body>
+</html>
