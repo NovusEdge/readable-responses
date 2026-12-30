@@ -4,13 +4,13 @@
     "name": "NovusEdge",
     "url": "https://github.com/NovusEdge"
   },
-  "description": "Readability guidance and the de-slopify editing skill.",
+  "description": "A report skill and the checks that go with it.",
   "plugins": [
     {
       "name": "readable-responses",
       "source": "./",
-      "description": "Contextual readability guidance and the de-slopify editing skill. Preserves meaning, useful detail, and author voice.",
-      "keywords": ["writing", "readability", "prose", "linting", "shape", "hooks"]
+      "description": "A report skill, a check on written report files and a hook that holds subagents to a hand-back format.",
+      "keywords": ["writing", "reports", "hand-back", "hooks"]
     }
   ]
 }
