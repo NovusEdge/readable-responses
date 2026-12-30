@@ -2,7 +2,7 @@
 
 A `report` skill that gives the order and parts of a report, and two Claude Code hooks that hold agents to it. One checks written report files. The other holds subagents to a four-line hand-back.
 
-The guidance added to every prompt and the check on the previous reply moved to [curt](https://github.com/NovusEdge/curt). The `de-slopify` skill and the Hermes Agent plugin were removed from this plugin. See the [changelog](CHANGELOG.md) for what to clean up after an upgrade.
+The checks on the previous reply (paragraph, sentence, list item and block length, buried lead, prose table) now run in [curt](https://github.com/NovusEdge/curt). The per-prompt guidance block is removed, and curt's session-start rules carry one line on reply structure. The `de-slopify` skill and the Hermes Agent plugin were removed from this plugin. `de-slopify` did not move; the closest skill in curt is `anti-slop`. See the [changelog](CHANGELOG.md) for what to clean up after an upgrade.
 
 ## Install
 
@@ -15,9 +15,9 @@ The guidance added to every prompt and the check on the previous reply moved to 
 
 Restart Claude Code. Load the skill with `/readable-responses:report`. `/plugin disable readable-responses` turns off the skill and both hooks.
 
-From a checkout, run `./install.py --local`.
+From a checkout, run `npm ci`, then `./install.py --local`.
 
-The check parses with markdown-it and parse5. Claude Code installs them from `package-lock.json` when it installs or updates the plugin. A plugin loaded from a local folder gets no install, so run `npm ci` in the checkout first.
+The check parses with markdown-it and parse5. Claude Code installs them from `package-lock.json` when it installs or updates the plugin. It does not do so for a local checkout.
 
 ### Codex CLI
 
@@ -26,7 +26,7 @@ codex plugin marketplace add NovusEdge/readable-responses
 codex plugin add readable-responses@readable-responses
 ```
 
-Codex gets the skill as `$readable-responses:report`. It gets no hooks, so nothing checks report files or hand-backs there. `hooks/codex.json` is empty to stop Codex from loading the Claude Code hooks.
+Codex gets the skill as `$readable-responses:report`. It gets no hooks, so nothing checks report files or hand-backs there. `hooks/codex.json` registers no hooks, which stops Codex from loading the Claude Code hooks. The check command in section 6 of the skill needs Claude Code.
 
 ## Report skill
 
@@ -38,7 +38,7 @@ Codex gets the skill as `$readable-responses:report`. It gets no hooks, so nothi
 |---|---|---|
 | `PostToolUse` on `Write` and `Edit` | `hooks/report-hook.js` | Checks a report file and returns each failure to the agent |
 | `PreToolUse` on `SubagentHandback` | `hooks/handback.js` | Denies a hand-back with the wrong ending, once |
-| `SubagentStop` | `hooks/handback.js` | Does the same to the last message where that tool was not used |
+| `SubagentStop` | `hooks/handback.js` | Checks the agent's last message when it did not use `SubagentHandback` |
 
 ### Report check
 

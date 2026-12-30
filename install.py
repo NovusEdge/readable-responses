@@ -40,8 +40,11 @@ def install_claude(local: bool) -> int:
     print()
     print("Installed. Restart Claude Code.")
     print()
-    print("  /plugin disable readable-responses    turn the hooks off")
+    print("  /plugin disable readable-responses    turn the plugin off")
     print("  /readable-responses:report            load the report skill")
+    if local:
+        print()
+        print(f"The report check needs its dependencies: run `npm ci` in {HERE}.")
     return 0
 
 

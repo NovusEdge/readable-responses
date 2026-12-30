@@ -16,12 +16,14 @@
 
 ### Removed
 
-The reply guidance and the reply check moved to [curt](https://github.com/NovusEdge/curt).
+The checks on the previous reply (paragraph, sentence, list item and block length, buried lead, prose table) now run in [curt](https://github.com/NovusEdge/curt).
 
-- All hosts: the guidance added to each prompt, the check on the previous reply, `limits.json` and the `readable-responses.json` override files, and the `de-slopify` skill. Override files you wrote are no longer read.
+- All hosts: the per-prompt guidance block. curt's session-start rules carry one line on reply structure.
+- All hosts: the check on the previous reply in this plugin, `limits.json` and the `readable-responses.json` override files. Override files you wrote are no longer read.
+- The `de-slopify` skill. It did not move; the closest skill in curt is `anti-slop`.
 - Claude Code: the `UserPromptSubmit` hook. Updating the plugin is enough.
 - Codex CLI plugin: the `UserPromptSubmit` hook. Updating the plugin is enough.
-- Codex CLI installer: `install.py --codex`. The copy it made keeps running until you delete it. Remove the `UserPromptSubmit` entry that names `readable-responses` from `CODEX_HOME/hooks.json` (default `~/.codex`), then delete `CODEX_HOME/readable-responses` and the `CODEX_HOME/skills/de-slopify` link if the installer made it.
+- Codex CLI installer: `install.py --codex`. The copy it made keeps running until you delete it. Remove the `UserPromptSubmit` entry that names `readable-responses` from `CODEX_HOME/hooks.json` (default `~/.codex`), then delete `CODEX_HOME/readable-responses` and the `CODEX_HOME/skills/de-slopify` link if it points into `CODEX_HOME/readable-responses`.
 - Hermes Agent: the whole plugin. Run `hermes plugins remove readable-responses`.
 
 ## [0.6.0] - 2026-12-07
