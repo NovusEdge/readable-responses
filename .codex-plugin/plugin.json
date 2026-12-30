@@ -18,6 +18,6 @@
     "developerName": "NovusEdge",
     "category": "Productivity",
     "capabilities": ["Read"],
-    "defaultPrompt": ["Use $report to write a status report on this task."]
+    "defaultPrompt": ["Use $readable-responses:report to write a status report on this task."]
   }
 }
