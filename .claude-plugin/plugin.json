@@ -1,7 +1,7 @@
 {
   "name": "readable-responses",
   "displayName": "Readable Responses",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "A report skill, a check on written report files and a hook that holds subagents to a hand-back format.",
   "author": {
     "name": "NovusEdge"
