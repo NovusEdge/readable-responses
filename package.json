@@ -2,7 +2,7 @@
   "name": "readable-responses",
   "private": true,
   "scripts": {
-    "test": "node tests/run.js && node tests/report.js && python3 .hermes-plugin/test_plugin.py"
+    "test": "node tests/run.js && node tests/report.js"
   },
   "dependencies": {
     "markdown-it": "^15.2.2",

@@ -1,7 +1,7 @@
 {
   "name": "readable-responses",
   "version": "0.6.0",
-  "description": "Contextual readability guidance for Claude Code, Codex CLI and Hermes Agent, with the de-slopify skill for editing prose while preserving meaning and author voice.",
+  "description": "A report skill: the order and parts of a report or hand-back.",
   "author": {
     "name": "NovusEdge",
     "url": "https://github.com/NovusEdge"
@@ -9,15 +9,15 @@
   "homepage": "https://github.com/NovusEdge/readable-responses",
   "repository": "https://github.com/NovusEdge/readable-responses",
   "license": "MIT",
-  "keywords": ["writing", "readability", "prose", "linting", "shape", "hooks"],
+  "keywords": ["writing", "reports", "hand-back"],
   "skills": "./skills/",
   "hooks": "./hooks/codex.json",
   "interface": {
     "displayName": "Readable Responses",
-    "shortDescription": "Readability review hook and the de-slopify editing skill",
+    "shortDescription": "A skill for writing reports and hand-backs",
     "developerName": "NovusEdge",
     "category": "Productivity",
     "capabilities": ["Read"],
-    "defaultPrompt": ["Use $de-slopify to edit this text for clarity while preserving its meaning."]
+    "defaultPrompt": ["Use $report to write a status report on this task."]
   }
 }
